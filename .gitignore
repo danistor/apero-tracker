@@ -1,0 +1,43 @@
+# Root level Git ignores for monorepo
+# Subdirectories have their own .gitignore files that Git will respect automatically
+
+# Environment files (extra safety, also ignored in subdirs)
+.env
+.env.*
+!.env.example
+
+# Temporary documentation and notes
+CRITICAL-FINDINGS.md
+plan.md
+*.md.backup
+STATAMIC-FREE-EDITION-SETUP.md
+
+# OS files
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# IDE and editors
+.idea/
+.vscode/
+.fleet/
+.nova/
+.zed/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Claude Code
+.claude/
+
+# Docker volumes and temp files
+docker-compose.override.yml
+
+# Backup files
+*.backup
+*.bak

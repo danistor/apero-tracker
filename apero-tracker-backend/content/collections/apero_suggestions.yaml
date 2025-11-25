@@ -1,0 +1,14 @@
+title: 'Apero Suggestions'
+template: default
+layout: layout
+blueprints:
+  - apero_suggestions
+inject:
+  variable: entries
+  value: collection:apero_suggestions
+revisions: false
+route: null
+sort_dir: desc
+date_behavior:
+  past: public
+  future: private

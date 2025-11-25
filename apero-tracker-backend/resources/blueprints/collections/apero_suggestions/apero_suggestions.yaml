@@ -1,0 +1,95 @@
+title: 'Apero Suggestion'
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              validate:
+                - required
+              display: 'Suggestion Title'
+              instructions: "What's on the menu? Be creative!"
+              localizable: false
+          -
+            handle: description
+            field:
+              type: textarea
+              required: true
+              validate:
+                - required
+              display: Description
+              instructions: "Sell your idea. Why is this the best apéro ever?"
+              localizable: false
+          -
+            handle: category
+            field:
+              type: select
+              required: true
+              validate:
+                - required
+              options:
+                drinks: '🍷 Drinks'
+                snacks: '🧀 Snacks'
+                theme: '🎭 Theme'
+                combo: '🍾 Full Experience'
+              default: drinks
+              display: Category
+              localizable: false
+          -
+            handle: votes
+            field:
+              type: integer
+              default: 0
+              display: 'Vote Count'
+              instructions: 'Number of votes this suggestion has received'
+              localizable: false
+          -
+            handle: status
+            field:
+              type: select
+              required: true
+              default: active
+              options:
+                active: '🟢 Active'
+                winner: '🏆 Winner'
+                archived: '📦 Archived'
+              display: Status
+              localizable: false
+          -
+            handle: suggested_by
+            field:
+              type: text
+              display: 'Suggested By'
+              instructions: "Who's the genius behind this?"
+              localizable: false
+          -
+            handle: date
+            field:
+              type: date
+              required: true
+              default: now
+              display: 'Suggestion Date'
+              localizable: false
+              time_enabled: false
+              time_required: false
+          -
+            handle: fun_fact
+            field:
+              type: text
+              display: 'Fun Fact'
+              instructions: 'Optional: Add a fun fact or joke'
+              localizable: false
+          -
+            handle: image
+            field:
+              type: assets
+              max_files: 1
+              container: assets
+              display: 'Image (optional)'
+              instructions: 'Add an appetizing image'
+              localizable: false
