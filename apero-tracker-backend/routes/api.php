@@ -51,7 +51,6 @@ Route::post('/vote/{id}', function (string $id) {
                 'title' => $entry->get('title'),
             ]
         ], 200);
-
     } catch (\Exception $e) {
         return response()->json([
             'success' => false,
@@ -71,7 +70,7 @@ Route::post('/vote/{id}', function (string $id) {
 Route::get('/health', function () {
     return response()->json([
         'status' => 'ok',
-        'message' => 'novu Apéro Tracker API is running',
+        'message' => 'Apéro Tracker API is running',
         'timestamp' => now()->toIso8601String(),
         'edition' => 'Statamic Free (REST API)',
     ]);

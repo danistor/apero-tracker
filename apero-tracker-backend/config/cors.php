@@ -15,8 +15,8 @@ return [
     |
     */
 
-    // Allow CORS for REST API routes (no GraphQL in free edition)
-    'paths' => ['api/*', 'sanctum/csrf-cookie'],
+    // Allow CORS for REST API and GraphQL routes
+    'paths' => ['api/*', 'graphql', 'graphql/*', 'sanctum/csrf-cookie'],
 
     'allowed_methods' => ['*'],
 

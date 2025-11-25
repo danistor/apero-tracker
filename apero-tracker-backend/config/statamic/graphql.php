@@ -23,14 +23,14 @@ return [
     'enabled' => env('STATAMIC_GRAPHQL_ENABLED', false),
 
     'resources' => [
-        'collections' => false,
+        'collections' => true,  // Enable collections for GraphQL
         'navs' => false,
         'taxonomies' => false,
-        'assets' => false,
+        'assets' => true,  // Enable assets for images
         'globals' => false,
         'forms' => false,
         'sites' => false,
-        'users' => false,
+        'users' => false,  // Keep users private
     ],
 
     /*
