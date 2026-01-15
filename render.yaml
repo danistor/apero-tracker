@@ -1,0 +1,80 @@
+# Render Blueprint for Apéro Tracker
+# This file defines all services needed for the application
+
+services:
+  # Backend API (Laravel + Statamic)
+  - type: web
+    name: apero-tracker-backend
+    runtime: docker
+    dockerfilePath: ./apero-tracker-backend/Dockerfile
+    dockerContext: ./apero-tracker-backend
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+
+    envVars:
+      # Application
+      - key: APP_NAME
+        value: Apéro Tracker
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        value: https://apero-tracker-backend.onrender.com
+
+      # Database (will be auto-filled from database service)
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        fromDatabase:
+          name: apero-mysql
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: apero-mysql
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: apero-mysql
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: apero-mysql
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: apero-mysql
+          property: password
+
+      # Cache & Session (using file/cookie for free tier)
+      - key: CACHE_DRIVER
+        value: file
+      - key: SESSION_DRIVER
+        value: cookie
+      - key: QUEUE_CONNECTION
+        value: sync
+
+      # Statamic
+      - key: STATAMIC_EDITION
+        value: pro
+      - key: STATAMIC_PRO_ENABLED
+        value: true
+      - key: STATAMIC_GRAPHQL_ENABLED
+        value: true
+      - key: STATAMIC_LICENSE_KEY
+        sync: false  # Must be set manually in Render dashboard
+
+      # CORS - Frontend URL (update after Vercel deployment)
+      - key: FRONTEND_URL
+        value: https://apero-tracker.vercel.app
+
+databases:
+  # MySQL Database (Free Tier)
+  - name: apero-mysql
+    databaseName: apero_tracker
+    user: apero_user
+    plan: free
+    region: oregon

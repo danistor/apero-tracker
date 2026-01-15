@@ -1,0 +1,124 @@
+# Production Dockerfile for Apéro Tracker Backend
+# Optimized for Railway, Render, and other cloud platforms
+
+FROM php:8.3-fpm
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    git \
+    curl \
+    libpng-dev \
+    libonig-dev \
+    libxml2-dev \
+    libzip-dev \
+    zip \
+    unzip \
+    nginx \
+    supervisor \
+    mysql-client \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install PHP extensions
+RUN docker-php-ext-install \
+    pdo_mysql \
+    mbstring \
+    exif \
+    pcntl \
+    bcmath \
+    gd \
+    zip
+
+# Install Redis extension
+RUN pecl install redis && docker-php-ext-enable redis
+
+# Get Composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
+# Set working directory
+WORKDIR /var/www/html
+
+# Copy composer files first (for better caching)
+COPY composer.json composer.lock ./
+
+# Install PHP dependencies
+RUN composer install \
+    --no-dev \
+    --no-interaction \
+    --no-progress \
+    --optimize-autoloader \
+    --no-scripts
+
+# Copy application code
+COPY . .
+
+# Run composer scripts (post-install hooks)
+RUN composer run-script post-autoload-dump
+
+# Set permissions
+RUN chown -R www-data:www-data \
+    /var/www/html/storage \
+    /var/www/html/bootstrap/cache \
+    && chmod -R 775 \
+    /var/www/html/storage \
+    /var/www/html/bootstrap/cache
+
+# Create startup script
+RUN echo '#!/bin/bash\n\
+set -e\n\
+\n\
+echo "🚀 Starting Apéro Tracker Backend..."\n\
+\n\
+# Wait for database (if using external DB)\n\
+if [ -n "$DB_HOST" ]; then\n\
+    echo "⏳ Waiting for database..."\n\
+    timeout 60 bash -c '\''until mysql -h"$DB_HOST" -P"${DB_PORT:-3306}" -u"$DB_USERNAME" -p"$DB_PASSWORD" -e "SELECT 1" > /dev/null 2>&1; do sleep 1; done'\''\n\
+    echo "✅ Database ready!"\n\
+fi\n\
+\n\
+# Generate app key if not set\n\
+if [ -z "$APP_KEY" ] || [ "$APP_KEY" = "base64:" ]; then\n\
+    echo "🔑 Generating application key..."\n\
+    php artisan key:generate --force\n\
+fi\n\
+\n\
+# Run migrations\n\
+echo "📊 Running database migrations..."\n\
+php artisan migrate --force\n\
+\n\
+# Seed database (only if empty)\n\
+ENTRY_COUNT=$(php artisan tinker --execute="echo \\Statamic\\Facades\\Entry::whereCollection('\''apero_suggestions'\'')->count();" 2>/dev/null || echo "0")\n\
+if [ "$ENTRY_COUNT" = "0" ]; then\n\
+    echo "🌱 Seeding database..."\n\
+    php artisan db:seed --class=AperoSeeder --force\n\
+else\n\
+    echo "✅ Database already seeded (found $ENTRY_COUNT entries)"\n\
+fi\n\
+\n\
+# Cache configuration for performance\n\
+echo "⚡ Optimizing application..."\n\
+php artisan config:cache\n\
+php artisan route:cache\n\
+php artisan view:cache\n\
+php artisan optimize\n\
+\n\
+# Clear and warm Statamic stache\n\
+echo "🗂️  Warming Statamic cache..."\n\
+php artisan statamic:stache:clear\n\
+php artisan statamic:stache:warm\n\
+\n\
+echo "✅ Application ready!"\n\
+echo "🌐 Starting server on port ${PORT:-8080}..."\n\
+\n\
+# Start PHP server\n\
+exec php artisan serve --host=0.0.0.0 --port=${PORT:-8080}\n\
+' > /var/www/html/start.sh && chmod +x /var/www/html/start.sh
+
+# Expose port (will be overridden by $PORT env var)
+EXPOSE 8080
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+    CMD curl -f http://localhost:${PORT:-8080}/api/health || exit 1
+
+# Start application
+CMD ["/var/www/html/start.sh"]
