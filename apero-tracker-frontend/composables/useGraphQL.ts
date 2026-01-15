@@ -3,8 +3,15 @@ import { GraphQLClient } from 'graphql-request';
 export const useGraphQL = () => {
   const config = useRuntimeConfig();
 
+  // Use different endpoints for SSR (server) vs Client (browser)
+  // SSR: Use Docker service name (laravel.test) for container-to-container communication
+  // Client: Use localhost for browser requests
+  const endpoint = process.server
+    ? config.serverGraphqlEndpoint
+    : config.public.graphqlEndpoint;
+
   // Create GraphQL client with backend endpoint
-  const client = new GraphQLClient(config.public.graphqlEndpoint, {
+  const client = new GraphQLClient(endpoint, {
     headers: {
       'Content-Type': 'application/json',
       'Accept': 'application/json',

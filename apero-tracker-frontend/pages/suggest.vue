@@ -66,6 +66,7 @@
 
 <script setup lang="ts">
 const { getAllAperos, voteForApero } = useAperos();
+const { mutate } = useGraphQL();
 
 const showSuccess = ref(false);
 const isSubmitting = ref(false);
@@ -90,12 +91,32 @@ const handleSubmit = async (formData: any) => {
   submitError.value = null;
 
   try {
-    const config = useRuntimeConfig();
+    // Create GraphQL mutation
+    const CREATE_MUTATION = `
+      mutation CreateApero(
+        $title: String!,
+        $description: String!,
+        $category: String!,
+        $suggested_by: String!,
+        $fun_fact: String
+      ) {
+        createAperoSuggestion(
+          title: $title,
+          description: $description,
+          category: $category,
+          suggested_by: $suggested_by,
+          fun_fact: $fun_fact
+        )
+      }
+    `;
 
-    // Submit to backend API
-    const response = await $fetch(`${config.public.apiUrl}/api/suggest`, {
-      method: 'POST',
-      body: formData,
+    // Submit to GraphQL API
+    const result = await mutate(CREATE_MUTATION, {
+      title: formData.title,
+      description: formData.description,
+      category: formData.category,
+      suggested_by: formData.suggested_by,
+      fun_fact: formData.fun_fact || null,
     });
 
     // Show success message
@@ -109,7 +130,7 @@ const handleSubmit = async (formData: any) => {
   } catch (error: any) {
     console.error('Submission error:', error);
     submitError.value =
-      error?.data?.message || 'Oops! Something went wrong. Try again?';
+      error?.message || 'Oops! Something went wrong. Try again?';
   } finally {
     isSubmitting.value = false;
   }

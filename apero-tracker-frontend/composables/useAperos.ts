@@ -7,7 +7,10 @@ export interface AperoSuggestion {
     label: string;
   };
   votes: number;
-  status: string;
+  suggestion_status: {
+    value: string;
+    label: string;
+  };
   suggested_by: string;
   fun_fact?: string;
   date: string;
@@ -24,8 +27,7 @@ export interface AperosResponse {
 }
 
 export const useAperos = () => {
-  const { query } = useGraphQL();
-  const config = useRuntimeConfig();
+  const { query, mutate } = useGraphQL();
 
   /**
    * Get all active apero suggestions
@@ -45,7 +47,10 @@ export const useAperos = () => {
                 label
               }
               votes
-              status
+              suggestion_status {
+                value
+                label
+              }
               suggested_by
               fun_fact
               date
@@ -56,8 +61,8 @@ export const useAperos = () => {
     `;
 
     const result = await query<AperosResponse>(GET_APEROS);
-    // Filter active entries on client side
-    return result.entries.data.filter((entry) => entry.status === 'active');
+    // Filter only active entries
+    return result.entries.data.filter((entry) => entry.suggestion_status.value === 'active');
   };
 
   /**
@@ -79,7 +84,10 @@ export const useAperos = () => {
                 label
               }
               votes
-              status
+              suggestion_status {
+                value
+                label
+              }
               suggested_by
               fun_fact
               date
@@ -90,9 +98,9 @@ export const useAperos = () => {
     `;
 
     const result = await query<AperosResponse>(GET_BY_CATEGORY);
-    // Filter by category and status on client side
+    // Filter by category and active status on client side
     return result.entries.data.filter(
-      (entry) => entry.category.value === category && entry.status === 'active'
+      (entry) => entry.category.value === category && entry.suggestion_status.value === 'active'
     );
   };
 
@@ -119,7 +127,10 @@ export const useAperos = () => {
                 label
               }
               votes
-              status
+              suggestion_status {
+                value
+                label
+              }
               suggested_by
               fun_fact
               date
@@ -130,7 +141,8 @@ export const useAperos = () => {
     `;
 
     const result = await query<AperosResponse>(GET_TOP, { limit });
-    return result.entries.data;
+    // Filter only active entries
+    return result.entries.data.filter((entry) => entry.suggestion_status.value === 'active');
   };
 
   /**
@@ -151,7 +163,10 @@ export const useAperos = () => {
                 label
               }
               votes
-              status
+              suggestion_status {
+                value
+                label
+              }
               suggested_by
               fun_fact
               date
@@ -162,25 +177,36 @@ export const useAperos = () => {
     `;
 
     const result = await query<AperosResponse>(GET_WINNERS);
-    // Filter winners on client side
-    return result.entries.data.filter((entry) => entry.status === 'winner');
+    // Filter only winner entries
+    return result.entries.data.filter((entry) => entry.suggestion_status.value === 'winner');
   };
 
   /**
-   * Vote for an apero suggestion
-   * Note: Uses REST API endpoint since Statamic doesn't support GraphQL mutations
+   * Vote for an apero suggestion using GraphQL mutation
    * @param id - Entry ID to vote for
    * @returns Promise with updated vote data
    */
-  const voteForApero = async (id: string): Promise<{ success: boolean; data: any }> => {
+  const voteForApero = async (id: string): Promise<{ id: string; title: string; votes: number }> => {
+    const VOTE_MUTATION = `
+      mutation VoteForApero($id: String!) {
+        voteForApero(id: $id)
+      }
+    `;
+
     try {
-      const response = await $fetch<{ success: boolean; data: any }>(
-        `${config.public.apiUrl}/api/vote/${id}`,
-        {
-          method: 'POST',
-        }
+      const result = await mutate<{ voteForApero: [string, string, string] }>(
+        VOTE_MUTATION,
+        { id }
       );
-      return response;
+
+      // Parse the array response [id, title, votes]
+      const [entryId, title, votesStr] = result.voteForApero;
+
+      return {
+        id: entryId,
+        title,
+        votes: parseInt(votesStr, 10),
+      };
     } catch (error) {
       console.error('Voting Error:', error);
       throw error;

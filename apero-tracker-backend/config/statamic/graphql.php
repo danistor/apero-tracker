@@ -59,7 +59,8 @@ return [
     */
 
     'mutations' => [
-        //
+        'voteForApero' => \App\GraphQL\Mutations\VoteForApero::class,
+        'createAperoSuggestion' => \App\GraphQL\Mutations\CreateAperoSuggestion::class,
     ],
 
     /*

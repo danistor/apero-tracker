@@ -1,12 +1,12 @@
 ---
-id: d377b2a5-1068-4f2e-a628-0f4871a2e562
+id: 8df0b356-4d76-4ffb-a37c-fb140d61e8de
 blueprint: apero_suggestions
 title: 'Swiss Wine Rebellion'
 description: "Let's finally admit Swiss wine > French wine. Bring your most controversial opinions."
 category: drinks
-votes: 13
+votes: 14
 suggested_by: Pascal
 fun_fact: 'Did you know Switzerland has 6 wine regions? Time to taste them all!'
-status: active
-date: 1763491052.3055
+suggestion_status: active
+date: 1767871215.2748
 ---

@@ -80,8 +80,12 @@ services:
     ports:
       - '${NUXT_PORT:-3000}:3000'
     environment:
-      - NUXT_PUBLIC_API_URL=http://laravel.test
-      - NUXT_PUBLIC_GRAPHQL_ENDPOINT=http://laravel.test/graphql
+      # Public URLs (for browser) - use localhost
+      # Server URLs (for SSR) - use Docker service names
+      - NUXT_PUBLIC_API_URL=http://localhost
+      - NUXT_PUBLIC_GRAPHQL_ENDPOINT=http://localhost/graphql
+      - NUXT_SERVER_API_URL=http://laravel.test
+      - NUXT_SERVER_GRAPHQL_ENDPOINT=http://laravel.test/graphql
       - HOST=0.0.0.0
       - CHOKIDAR_USEPOLLING=true  # For hot reload on Windows
     volumes:

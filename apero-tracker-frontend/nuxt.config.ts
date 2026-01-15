@@ -1,4 +1,5 @@
 export default defineNuxtConfig({
+  ssr: true, // Re-enable SSR
   compatibilityDate: "2024-11-25",
   future: {
     compatibilityVersion: 4,
@@ -11,12 +12,18 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      // IMPORTANT: Use Docker service names for container-to-container communication
-      apiUrl: process.env.NUXT_PUBLIC_API_URL || "http://laravel.test",
+      // Client-side: browser needs localhost
+      // SSR: Nuxt container needs Docker service name
+      apiUrl: process.env.NUXT_PUBLIC_API_URL || "http://localhost",
       graphqlEndpoint:
         process.env.NUXT_PUBLIC_GRAPHQL_ENDPOINT ||
-        "http://laravel.test/graphql",
+        "http://localhost/graphql",
     },
+    // Server-only config (not exposed to client)
+    serverApiUrl: process.env.NUXT_SERVER_API_URL || "http://laravel.test",
+    serverGraphqlEndpoint:
+      process.env.NUXT_SERVER_GRAPHQL_ENDPOINT ||
+      "http://laravel.test/graphql",
   },
 
   colorMode: {

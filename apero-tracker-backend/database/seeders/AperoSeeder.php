@@ -31,7 +31,7 @@ class AperoSeeder extends Seeder
                 'votes' => 12,
                 'suggested_by' => 'Pascal',
                 'fun_fact' => 'Did you know Switzerland has 6 wine regions? Time to taste them all!',
-                'status' => 'active',
+                'suggestion_status' => 'active',
                 'date' => now()->subDays(7),
             ],
             [
@@ -41,7 +41,7 @@ class AperoSeeder extends Seeder
                 'votes' => 8,
                 'suggested_by' => 'Jeremias',
                 'fun_fact' => 'Plot twist: One cheese is NOT Swiss. Can you spot the impostor?',
-                'status' => 'active',
+                'suggestion_status' => 'active',
                 'date' => now()->subDays(6),
             ],
             [
@@ -51,7 +51,7 @@ class AperoSeeder extends Seeder
                 'votes' => 15,
                 'suggested_by' => 'Tim',
                 'fun_fact' => 'Current record: 47 seconds. Think you can beat it?',
-                'status' => 'winner',
+                'suggestion_status' => 'winner',
                 'date' => now()->subDays(14),
             ],
             [
@@ -61,7 +61,7 @@ class AperoSeeder extends Seeder
                 'votes' => 5,
                 'suggested_by' => 'Manuel',
                 'fun_fact' => 'Fun fact: Aperol was invented in 1919. Still slaps in 2025.',
-                'status' => 'active',
+                'suggestion_status' => 'active',
                 'date' => now()->subDays(5),
             ],
             [
@@ -71,7 +71,7 @@ class AperoSeeder extends Seeder
                 'votes' => 20,
                 'suggested_by' => 'Lisa',
                 'fun_fact' => 'Traditional? No. Delicious? Absolutely.',
-                'status' => 'active',
+                'suggestion_status' => 'active',
                 'date' => now()->subDays(4),
             ],
             [
@@ -81,7 +81,7 @@ class AperoSeeder extends Seeder
                 'votes' => 18,
                 'suggested_by' => 'Team Zürich',
                 'fun_fact' => 'Spoiler: Bern will win. They have the Aare for cooling.',
-                'status' => 'active',
+                'suggestion_status' => 'active',
                 'date' => now()->subDays(3),
             ],
             [
@@ -91,7 +91,7 @@ class AperoSeeder extends Seeder
                 'votes' => 25,
                 'suggested_by' => 'Dev Team',
                 'fun_fact' => 'Warning: May include interpretive dance about async/await.',
-                'status' => 'active',
+                'suggestion_status' => 'active',
                 'date' => now()->subDays(2),
             ],
             [
@@ -101,7 +101,7 @@ class AperoSeeder extends Seeder
                 'votes' => 3,
                 'suggested_by' => 'The Bold',
                 'fun_fact' => 'Google Translate failed us. Adventure awaits!',
-                'status' => 'active',
+                'suggestion_status' => 'active',
                 'date' => now()->subDays(1),
             ],
         ];
