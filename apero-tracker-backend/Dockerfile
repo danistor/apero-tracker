@@ -71,10 +71,29 @@ set -e\n\
 echo "🚀 Starting Apéro Tracker Backend..."\n\
 \n\
 # Wait for database (if using external DB)\n\
-if [ -n "$DB_HOST" ]; then\n\
-    echo "⏳ Waiting for database..."\n\
-    timeout 60 bash -c '\''until mysql -h"$DB_HOST" -P"${DB_PORT:-3306}" -u"$DB_USERNAME" -p"$DB_PASSWORD" -e "SELECT 1" > /dev/null 2>&1; do sleep 1; done'\''\n\
-    echo "✅ Database ready!"\n\
+if [ -n "$DB_HOST" ] && [ "$DB_CONNECTION" != "sqlite" ]; then\n\
+    echo "⏳ Waiting for database ($DB_CONNECTION)..."\n\
+    \n\
+    # Different connection test based on DB type\n\
+    if [ "$DB_CONNECTION" = "pgsql" ]; then\n\
+        for i in {1..30}; do\n\
+            if PGPASSWORD="$DB_PASSWORD" psql -h "$DB_HOST" -p "${DB_PORT:-5432}" -U "$DB_USERNAME" -d "$DB_DATABASE" -c "SELECT 1" > /dev/null 2>&1; then\n\
+                echo "✅ PostgreSQL database ready!"\n\
+                break\n\
+            fi\n\
+            echo "Waiting for PostgreSQL... attempt $i/30"\n\
+            sleep 2\n\
+        done\n\
+    else\n\
+        for i in {1..30}; do\n\
+            if mysql -h"$DB_HOST" -P"${DB_PORT:-3306}" -u"$DB_USERNAME" -p"$DB_PASSWORD" -e "SELECT 1" > /dev/null 2>&1; then\n\
+                echo "✅ MySQL database ready!"\n\
+                break\n\
+            fi\n\
+            echo "Waiting for MySQL... attempt $i/30"\n\
+            sleep 2\n\
+        done\n\
+    fi\n\
 fi\n\
 \n\
 # Generate app key if not set\n\
