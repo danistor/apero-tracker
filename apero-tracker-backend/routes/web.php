@@ -9,6 +9,27 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+// Emergency cache clear route - use if site shows 500 errors
+Route::get('/clear-cache', function () {
+    try {
+        Artisan::call('cache:clear');
+        Artisan::call('config:clear');
+        Artisan::call('route:clear');
+        Artisan::call('view:clear');
+
+        return response()->json([
+            'success' => true,
+            'message' => 'All caches cleared successfully!',
+            'cleared' => ['cache', 'config', 'routes', 'views']
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'error' => 'Cache clear failed',
+            'message' => $e->getMessage()
+        ], 500);
+    }
+});
+
 // Setup route for initial deployment - creates admin user and seeds data
 Route::get('/setup-admin', function () {
     try {

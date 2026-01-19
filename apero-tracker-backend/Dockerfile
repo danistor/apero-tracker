@@ -115,17 +115,25 @@ else\n\
     echo "✅ Database already seeded (found $ENTRY_COUNT entries)"\n\
 fi\n\
 \n\
-# Cache configuration for performance\n\
+# Cache configuration for performance (with error handling)\n\
 echo "⚡ Optimizing application..."\n\
-php artisan config:cache\n\
-php artisan route:cache\n\
-php artisan view:cache\n\
-php artisan optimize\n\
+if php artisan config:cache 2>/dev/null; then\n\
+    echo "✅ Config cached"\n\
+else\n\
+    echo "⚠️  Config cache failed, clearing and continuing..."\n\
+    php artisan config:clear || true\n\
+fi\n\
+\n\
+# Skip route:cache to avoid silent failures - not critical for free tier performance\n\
+# php artisan route:cache\n\
+\n\
+php artisan view:cache || true\n\
+php artisan optimize || true\n\
 \n\
 # Clear and warm Statamic stache\n\
 echo "🗂️  Warming Statamic cache..."\n\
-php artisan statamic:stache:clear\n\
-php artisan statamic:stache:warm\n\
+php artisan statamic:stache:clear || true\n\
+php artisan statamic:stache:warm || true\n\
 \n\
 echo "✅ Application ready!"\n\
 echo "🌐 Starting server on port ${PORT:-8080}..."\n\
