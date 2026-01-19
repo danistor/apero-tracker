@@ -1,4 +1,4 @@
-name: Super Admin
+name: 'Super Admin'
 super: true
 id: 4886e9e9-84af-407e-96f2-9fe296d3d218
-password: $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi
+password_hash: $2y$12$p71G2njgOB1tu6.Rv8he6.Dfy6faMEC.AiW3l4eST7dsh53UXXqKu

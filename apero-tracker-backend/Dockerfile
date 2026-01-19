@@ -74,7 +74,8 @@ RUN mkdir -p \
     /var/www/html/storage/framework/views \
     /var/www/html/bootstrap/cache \
     /var/www/html/public/build \
-    /var/www/html/public/vendor
+    /var/www/html/public/vendor \
+    /var/www/html/users
 
 # 12. Set permissions
 # Added public/build and public/vendor so the server can read generated assets
@@ -83,11 +84,13 @@ RUN chown -R www-data:www-data \
     /var/www/html/bootstrap/cache \
     /var/www/html/public/build \
     /var/www/html/public/vendor \
+    /var/www/html/users \
     && chmod -R 775 \
     /var/www/html/storage \
     /var/www/html/bootstrap/cache \
     /var/www/html/public/build \
-    /var/www/html/public/vendor
+    /var/www/html/public/vendor \
+    /var/www/html/users
 
 # 12. Create startup script
 RUN echo '#!/bin/bash\n\
@@ -123,9 +126,9 @@ RUN echo '#!/bin/bash\n\
     \n\
     # Generate app key if not set\n\
     if [ -z "$APP_KEY" ] || [ "$APP_KEY" = "base64:" ]; then\n\
-        echo "🔑 Generating application key..."\n\
-        php artisan key:generate --force --show > /dev/null 2>&1 || true\n\
-        echo "✅ APP_KEY generated"\n\
+    echo "🔑 Generating application key..."\n\
+    php artisan key:generate --force --show > /dev/null 2>&1 || true\n\
+    echo "✅ APP_KEY generated"\n\
     fi\n\
     \n\
     # Run migrations\n\
