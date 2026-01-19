@@ -75,3 +75,61 @@ Route::get('/health', function () {
         'edition' => 'Statamic Free (REST API)',
     ]);
 })->name('api.health');
+
+/**
+ * Diagnostic Endpoint
+ *
+ * Helps diagnose why web routes are failing
+ *
+ * GET /api/diagnose
+ */
+Route::get('/diagnose', function () {
+    $diagnostics = [];
+
+    try {
+        // Check environment
+        $diagnostics['env'] = [
+            'APP_ENV' => config('app.env'),
+            'APP_DEBUG' => config('app.debug'),
+            'APP_KEY_SET' => !empty(config('app.key')),
+            'SESSION_DRIVER' => config('session.driver'),
+            'CACHE_DRIVER' => config('cache.default'),
+        ];
+
+        // Check storage permissions
+        $storagePath = storage_path();
+        $diagnostics['storage'] = [
+            'path' => $storagePath,
+            'writable' => is_writable($storagePath),
+            'logs_writable' => is_writable(storage_path('logs')),
+            'framework_writable' => is_writable(storage_path('framework')),
+        ];
+
+        // Try to render a view
+        try {
+            view('welcome')->render();
+            $diagnostics['views'] = 'OK';
+        } catch (\Exception $e) {
+            $diagnostics['views'] = 'ERROR: ' . $e->getMessage();
+        }
+
+        // Check if web routes are accessible
+        try {
+            $webRoute = \Illuminate\Support\Facades\Route::getRoutes()->getByName('api.health');
+            $diagnostics['routes'] = 'OK - can access route collection';
+        } catch (\Exception $e) {
+            $diagnostics['routes'] = 'ERROR: ' . $e->getMessage();
+        }
+
+        return response()->json([
+            'success' => true,
+            'diagnostics' => $diagnostics
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'error' => $e->getMessage(),
+            'trace' => $e->getTraceAsString()
+        ], 500);
+    }
+})->name('api.diagnose');
