@@ -15,17 +15,14 @@ return [
     |
     */
 
-    // Allow CORS for REST API and GraphQL routes
-    'paths' => ['api/*', 'graphql', 'graphql/*', 'sanctum/csrf-cookie'],
+    // Allow CORS for ALL routes (including Statamic GraphQL which uses /graphql!)
+    'paths' => ['*'],
 
     'allowed_methods' => ['*'],
 
-    // Allow requests from frontend (Docker container and localhost)
-    'allowed_origins' => [
-        'http://localhost:3000',  // Nuxt dev server (browser access)
-        'http://nuxt:3000',       // Docker service name (container-to-container)
-        env('FRONTEND_URL', '*'), // Production frontend URL
-    ],
+    // Allow requests from any origin for public API
+    // This is safe because we have no authentication-protected endpoints
+    'allowed_origins' => ['*'],
 
     'allowed_origins_patterns' => [],
 
