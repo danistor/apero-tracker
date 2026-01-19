@@ -12,6 +12,9 @@ services:
     region: oregon
     healthCheckPath: /api/health
 
+    # Start command (optional, but explicit)
+    startCommand: php artisan serve --host=0.0.0.0 --port=$PORT
+
     envVars:
       # Application
       - key: APP_NAME
