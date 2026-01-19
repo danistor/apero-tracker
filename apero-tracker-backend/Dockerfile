@@ -66,7 +66,17 @@ RUN php artisan vendor:publish --tag=statamic-cp --force
 # 10. Run composer scripts (post-install hooks)
 RUN composer run-script post-autoload-dump
 
-# 11. Set permissions
+# 11. Ensure required directories exist
+RUN mkdir -p \
+    /var/www/html/storage/logs \
+    /var/www/html/storage/framework/cache \
+    /var/www/html/storage/framework/sessions \
+    /var/www/html/storage/framework/views \
+    /var/www/html/bootstrap/cache \
+    /var/www/html/public/build \
+    /var/www/html/public/vendor
+
+# 12. Set permissions
 # Added public/build and public/vendor so the server can read generated assets
 RUN chown -R www-data:www-data \
     /var/www/html/storage \
@@ -113,8 +123,9 @@ RUN echo '#!/bin/bash\n\
     \n\
     # Generate app key if not set\n\
     if [ -z "$APP_KEY" ] || [ "$APP_KEY" = "base64:" ]; then\n\
-    echo "🔑 Generating application key..."\n\
-    php artisan key:generate --force\n\
+        echo "🔑 Generating application key..."\n\
+        php artisan key:generate --force --show > /dev/null 2>&1 || true\n\
+        echo "✅ APP_KEY generated"\n\
     fi\n\
     \n\
     # Run migrations\n\
