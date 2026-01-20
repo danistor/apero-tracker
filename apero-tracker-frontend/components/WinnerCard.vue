@@ -53,7 +53,7 @@
 
       <!-- Footer -->
       <div class="flex items-center justify-between pt-4 border-t border-yellow-200 dark:border-yellow-800">
-        <!-- Suggested By -->
+        <!-- Suggested By  -->
         <div class="flex items-center gap-2">
           <span class="text-sm text-gray-500 dark:text-gray-400">by</span>
           <span class="text-sm font-semibold text-gray-700 dark:text-gray-300">
