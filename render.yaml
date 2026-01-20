@@ -1,31 +1,37 @@
-# Render Blueprint for Apéro Tracker
-# This file defines all services needed for the application
-
+# Render Blueprint for Apéro Tracker (Frankfurt Region)
 services:
   # Backend API (Laravel + Statamic)
   - type: web
-    name: apero-tracker-backend
+    name: apero-api
     runtime: docker
     dockerfilePath: ./apero-tracker-backend/Dockerfile
     dockerContext: ./apero-tracker-backend
     plan: free
-    region: oregon
+    region: frankfurt
     healthCheckPath: /api/health
 
     envVars:
       # Application
       - key: APP_NAME
-        value: Apéro Tracker
+        value: Apero Api
       - key: APP_ENV
         value: production
       - key: APP_DEBUG
         value: false
       - key: APP_KEY
         generateValue: true
-      - key: APP_URL
-        value: https://apero-tracker-backend.onrender.com
 
-      # Database (will be auto-filled from database service)
+      # URL Configuration (Crucial for CSS/JS loading)
+      - key: APP_URL
+        value: https://apero-api.onrender.com
+      - key: ASSET_URL
+        value: https://apero-api.onrender.com
+
+      # Logging (Fixes "Silent Errors")
+      - key: LOG_CHANNEL
+        value: stderr
+
+      # Database Connection
       - key: DB_CONNECTION
         value: pgsql
       - key: DB_HOST
@@ -49,7 +55,7 @@ services:
           name: apero-postgres
           property: password
 
-      # Cache & Session (using file/cookie for free tier)
+      # Cache & Session
       - key: CACHE_DRIVER
         value: file
       - key: SESSION_DRIVER
@@ -57,7 +63,7 @@ services:
       - key: QUEUE_CONNECTION
         value: sync
 
-      # Statamic
+      # Statamic Specific
       - key: STATAMIC_EDITION
         value: pro
       - key: STATAMIC_PRO_ENABLED
@@ -65,11 +71,14 @@ services:
       - key: STATAMIC_GRAPHQL_ENABLED
         value: true
       - key: STATAMIC_LICENSE_KEY
-        sync: false  # Must be set manually in Render dashboard
+        sync: false
+      # Fixes Statamic CP login behind Render Proxy
+      - key: BS_CHECK_IP
+        value: false
 
-      # CORS - Frontend URL (update after Vercel deployment)
+      # CORS - Frontend URL
       - key: FRONTEND_URL
-        value: https://apero-tracker.vercel.app
+        value: https://apero-time.vercel.app
 
 databases:
   # PostgreSQL Database (Free Tier)
@@ -77,4 +86,4 @@ databases:
     databaseName: apero_tracker
     user: apero_user
     plan: free
-    region: oregon
+    region: frankfurt
