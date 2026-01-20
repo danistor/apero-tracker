@@ -19,8 +19,10 @@
     <div
       v-if="showSuccess"
       class="mb-8 p-6 bg-green-50 dark:bg-green-900/20 border-2 border-green-500 rounded-xl text-center"
+      role="status"
+      aria-live="polite"
     >
-      <p class="text-3xl mb-2">🎉</p>
+      <p class="text-3xl mb-2" aria-hidden="true">🎉</p>
       <p class="text-xl font-bold text-green-800 dark:text-green-200 mb-2">
         Suggestion Submitted!
       </p>
@@ -29,7 +31,7 @@
       </p>
       <button
         @click="resetForm"
-        class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+        class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
       >
         Submit Another One
       </button>
@@ -45,12 +47,13 @@
     </div>
 
     <!-- Recent Suggestions -->
-    <div
+    <section
       v-if="recentSuggestions && recentSuggestions.length > 0"
       class="mt-16 max-w-5xl mx-auto"
+      aria-labelledby="recent-heading"
     >
-      <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-        🔥 Hot Off the Press
+      <h2 id="recent-heading" class="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
+        <span aria-hidden="true">🔥</span> Hot Off the Press
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <AperoCard
@@ -60,7 +63,7 @@
           @voted="handleVote(apero.id)"
         />
       </div>
-    </div>
+    </section>
   </div>
 </template>
 

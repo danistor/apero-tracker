@@ -1,13 +1,16 @@
 <template>
-  <div
+  <article
     v-motion
     :initial="{ opacity: 0, scale: 0.9 }"
     :visible="{ opacity: 1, scale: 1 }"
     class="relative bg-gradient-to-br from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border-2 border-yellow-400 dark:border-yellow-600"
+    role="article"
+    :aria-label="`Winner: ${winner.title} with ${winner.votes} votes`"
   >
     <!-- Winner Badge -->
     <div
       class="absolute top-4 right-4 bg-yellow-400 dark:bg-yellow-500 text-yellow-900 px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1 shadow-lg"
+      aria-hidden="true"
     >
       <span>🏆</span>
       <span>Winner</span>
@@ -73,10 +76,11 @@
     <!-- Decorative Element -->
     <div
       class="absolute -bottom-2 -right-2 text-8xl opacity-10 pointer-events-none"
+      aria-hidden="true"
     >
       🏆
     </div>
-  </div>
+  </article>
 </template>
 
 <script setup lang="ts">

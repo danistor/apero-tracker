@@ -1,27 +1,34 @@
 <template>
-  <form @submit.prevent="handleSubmit" class="space-y-6">
+  <form @submit.prevent="handleSubmit" class="space-y-6" novalidate>
     <!-- Category Selection -->
-    <div>
-      <label
-        for="category"
+    <fieldset>
+      <legend
         class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3"
       >
-        What kind of vibe are we talking? 🎭
-      </label>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        What kind of vibe are we talking? <span aria-hidden="true">🎭</span>
+      </legend>
+      <div
+        class="grid grid-cols-2 md:grid-cols-4 gap-3"
+        role="radiogroup"
+        aria-required="true"
+        :aria-describedby="errors.category ? 'category-error' : undefined"
+      >
         <button
           v-for="cat in categories"
           :key="cat.value"
           type="button"
           @click="formData.category = cat.value"
           :class="[
-            'p-4 rounded-lg border-2 transition-all duration-300 transform hover:scale-105',
+            'p-4 rounded-lg border-2 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2',
             formData.category === cat.value
               ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20 scale-105'
               : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-primary-300',
           ]"
+          role="radio"
+          :aria-checked="formData.category === cat.value"
+          :aria-label="`Select ${cat.label} category`"
         >
-          <div class="text-3xl mb-2">{{ cat.emoji }}</div>
+          <div class="text-3xl mb-2" aria-hidden="true">{{ cat.emoji }}</div>
           <div
             class="text-sm font-medium"
             :class="
@@ -36,11 +43,13 @@
       </div>
       <p
         v-if="errors.category"
+        id="category-error"
         class="mt-2 text-sm text-red-600 dark:text-red-400"
+        role="alert"
       >
         {{ errors.category }}
       </p>
-    </div>
+    </fieldset>
 
     <!-- Title -->
     <div>
@@ -48,7 +57,9 @@
         for="title"
         class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"
       >
-        Give it a catchy name 🎪
+        Give it a catchy name <span aria-hidden="true">🎪</span>
+        <span class="text-red-500" aria-hidden="true">*</span>
+        <span class="sr-only">(required)</span>
       </label>
       <input
         id="title"
@@ -56,14 +67,18 @@
         type="text"
         maxlength="100"
         placeholder="e.g., Belgian Beer Bonanza"
-        class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-colors"
+        required
+        aria-required="true"
+        :aria-invalid="!!errors.title"
+        :aria-describedby="errors.title ? 'title-error title-counter' : 'title-counter'"
+        class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-colors focus:outline-none"
         :class="{ 'border-red-500': errors.title }"
       />
       <div class="flex justify-between items-center mt-2">
-        <p v-if="errors.title" class="text-sm text-red-600 dark:text-red-400">
+        <p v-if="errors.title" id="title-error" class="text-sm text-red-600 dark:text-red-400" role="alert">
           {{ errors.title }}
         </p>
-        <p class="text-xs text-gray-500 dark:text-gray-400 ml-auto">
+        <p id="title-counter" class="text-xs text-gray-500 dark:text-gray-400 ml-auto" aria-live="polite">
           {{ formData.title.length }}/100
         </p>
       </div>
@@ -75,7 +90,9 @@
         for="description"
         class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"
       >
-        Sell us on it! 📣
+        Sell us on it! <span aria-hidden="true">📣</span>
+        <span class="text-red-500" aria-hidden="true">*</span>
+        <span class="sr-only">(required)</span>
       </label>
       <textarea
         id="description"
@@ -83,17 +100,23 @@
         rows="4"
         maxlength="500"
         placeholder="What makes this apéro idea so amazing? Details matter!"
-        class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-colors resize-none"
+        required
+        aria-required="true"
+        :aria-invalid="!!errors.description"
+        :aria-describedby="errors.description ? 'description-error description-counter' : 'description-counter'"
+        class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-colors resize-none focus:outline-none"
         :class="{ 'border-red-500': errors.description }"
       ></textarea>
       <div class="flex justify-between items-center mt-2">
         <p
           v-if="errors.description"
+          id="description-error"
           class="text-sm text-red-600 dark:text-red-400"
+          role="alert"
         >
           {{ errors.description }}
         </p>
-        <p class="text-xs text-gray-500 dark:text-gray-400 ml-auto">
+        <p id="description-counter" class="text-xs text-gray-500 dark:text-gray-400 ml-auto" aria-live="polite">
           {{ formData.description.length }}/500
         </p>
       </div>
@@ -105,7 +128,9 @@
         for="suggested_by"
         class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"
       >
-        Who's the genius behind this? 🧠
+        Who's the genius behind this? <span aria-hidden="true">🧠</span>
+        <span class="text-red-500" aria-hidden="true">*</span>
+        <span class="sr-only">(required)</span>
       </label>
       <input
         id="suggested_by"
@@ -113,12 +138,18 @@
         type="text"
         maxlength="50"
         placeholder="Your name"
-        class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-colors"
+        required
+        aria-required="true"
+        :aria-invalid="!!errors.suggested_by"
+        :aria-describedby="errors.suggested_by ? 'suggested-by-error' : undefined"
+        class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-colors focus:outline-none"
         :class="{ 'border-red-500': errors.suggested_by }"
       />
       <p
         v-if="errors.suggested_by"
+        id="suggested-by-error"
         class="mt-2 text-sm text-red-600 dark:text-red-400"
+        role="alert"
       >
         {{ errors.suggested_by }}
       </p>
@@ -130,7 +161,7 @@
         for="fun_fact"
         class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"
       >
-        Fun fact (optional) 🤓
+        Fun fact (optional) <span aria-hidden="true">🤓</span>
       </label>
       <input
         id="fun_fact"
@@ -138,9 +169,10 @@
         type="text"
         maxlength="200"
         placeholder="e.g., Did you know Belgian monks invented strong ales?"
-        class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-colors"
+        aria-describedby="fun-fact-counter"
+        class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-colors focus:outline-none"
       />
-      <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+      <p id="fun-fact-counter" class="mt-2 text-xs text-gray-500 dark:text-gray-400" aria-live="polite">
         {{ formData.fun_fact.length }}/200
       </p>
     </div>
@@ -149,6 +181,8 @@
     <div
       v-if="error"
       class="p-4 bg-red-50 dark:bg-red-900/20 border-2 border-red-500 rounded-lg"
+      role="alert"
+      aria-live="assertive"
     >
       <p class="text-red-800 dark:text-red-200 text-sm">{{ error }}</p>
     </div>

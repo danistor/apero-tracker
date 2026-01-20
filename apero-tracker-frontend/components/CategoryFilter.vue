@@ -1,7 +1,7 @@
 <template>
   <div
     class="flex flex-wrap gap-3 mb-8"
-    role="toolbar"
+    role="radiogroup"
     aria-label="Filter suggestions by category"
   >
     <button
@@ -9,15 +9,17 @@
       :key="cat.value"
       @click="selectCategory(cat.value)"
       :class="[
-        'px-6 py-3 rounded-full font-medium transition-all duration-300 transform',
+        'px-6 py-3 rounded-full font-medium transition-all duration-300 transform focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2',
         activeCategory === cat.value
           ? 'bg-gradient-to-r from-primary-500 to-secondary-500 text-white scale-105 shadow-lg'
           : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:scale-105 hover:shadow-md',
       ]"
-      :aria-pressed="activeCategory === cat.value"
+      role="radio"
+      :aria-checked="activeCategory === cat.value"
+      :aria-label="`Filter by ${cat.label}`"
     >
       <span class="flex items-center gap-2">
-        <span class="text-xl">{{ cat.emoji }}</span>
+        <span class="text-xl" aria-hidden="true">{{ cat.emoji }}</span>
         <span>{{ cat.label }}</span>
       </span>
     </button>
