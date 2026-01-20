@@ -4,7 +4,7 @@ FROM php:8.3-fpm
 RUN apt-get update && apt-get install -y \
     git curl libpng-dev libonig-dev libxml2-dev libzip-dev libpq-dev \
     zip unzip default-mysql-client postgresql-client gnupg \
-    && curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
+    && curl -fsSL https://deb.nodesource.com/setup_24.x | bash - \
     && apt-get install -y nodejs \
     && rm -rf /var/lib/apt/lists/*
 
@@ -59,13 +59,17 @@ RUN echo '#!/bin/bash\n\
     echo "⏳ Waiting for DB..."\n\
     sleep 5\n\
     fi\n\
+    if [ ! -f .env ]; then\n\
+    echo "📄 Creating .env file from example..."\n\
+    cp .env.example .env\n\
+    fi\n\
     if [ -z "$APP_KEY" ] || [[ ! "$APP_KEY" =~ ^base64: ]]; then\n\
     echo "🔑 Generating Laravel APP_KEY..."\n\
     php artisan key:generate --force\n\
     fi\n\
     php artisan migrate --force\n\
     echo "👤 Ensuring Superuser..."\n\
-    php artisan statamic:make:user --name="Super Admin" --email="admin@apero-tracker.com" --password="password" --super || true\n\
+    php artisan statamic:make:user --name="Super Admin" --email="admin@apero-tracker.com" --password="Admin123!" --super || true\n\
     php artisan statamic:graphql:dump || true\n\
     php artisan config:clear || true\n\
     php artisan view:cache || true\n\
