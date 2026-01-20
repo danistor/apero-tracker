@@ -17,7 +17,7 @@ WORKDIR /var/www/html
 # --- CACHE OPTIMIZATION START ---
 # 2. Copy ONLY dependency files first
 # If package.json is missing, THIS line will fail clearly
-COPY package.json package-lock.json ./ 
+COPY package.json package-lock.json* ./ 
 # 3. Install Node modules (Cached unless package.json changes)
 RUN npm install
 
