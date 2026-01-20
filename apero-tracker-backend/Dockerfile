@@ -59,7 +59,8 @@ RUN echo '#!/bin/bash\n\
     echo "⏳ Waiting for DB..."\n\
     sleep 5\n\
     fi\n\
-    if [ -z "$APP_KEY" ] || [ "$APP_KEY" = "base64:" ]; then\n\
+    if [ -z "$APP_KEY" ] || [[ ! "$APP_KEY" =~ ^base64: ]]; then\n\
+    echo "🔑 Generating Laravel APP_KEY..."\n\
     php artisan key:generate --force\n\
     fi\n\
     php artisan migrate --force\n\
