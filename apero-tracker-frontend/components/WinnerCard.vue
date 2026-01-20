@@ -51,7 +51,7 @@
         </p>
       </div>
 
-      <!-- Footer -->
+      <!-- Footer  -->
       <div class="flex items-center justify-between pt-4 border-t border-yellow-200 dark:border-yellow-800">
         <!-- Suggested By -->
         <div class="flex items-center gap-2">
