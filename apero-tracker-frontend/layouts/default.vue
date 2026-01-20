@@ -26,24 +26,24 @@
             <div class="hidden md:flex items-center gap-2" role="menubar">
               <NuxtLink
                 to="/"
-                class="px-4 py-2 rounded-lg font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
-                active-class="bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400"
+                class="px-4 py-2 rounded-lg font-medium text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+                active-class="bg-primary-100 dark:bg-gray-700 text-primary-600 dark:text-primary-400"
                 role="menuitem"
               >
                 Vote
               </NuxtLink>
               <NuxtLink
                 to="/suggest"
-                class="px-4 py-2 rounded-lg font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
-                active-class="bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400"
+                class="px-4 py-2 rounded-lg font-medium text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+                active-class="bg-primary-100 dark:bg-gray-700 text-primary-600 dark:text-primary-400"
                 role="menuitem"
               >
                 Suggest
               </NuxtLink>
               <NuxtLink
                 to="/history"
-                class="px-4 py-2 rounded-lg font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
-                active-class="bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400"
+                class="px-4 py-2 rounded-lg font-medium text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+                active-class="bg-primary-100 dark:bg-gray-700 text-primary-600 dark:text-primary-400"
                 role="menuitem"
               >
                 History
@@ -53,7 +53,7 @@
             <!-- Mobile Menu Button -->
             <button
               @click="mobileMenuOpen = !mobileMenuOpen"
-              class="md:hidden p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500"
+              class="md:hidden p-2 rounded-lg text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-offset-gray-800"
               :aria-label="mobileMenuOpen ? 'Close menu' : 'Open menu'"
               :aria-expanded="mobileMenuOpen"
               aria-controls="mobile-menu"
@@ -70,14 +70,14 @@
         <div
           v-if="mobileMenuOpen"
           id="mobile-menu"
-          class="md:hidden mt-4 pt-4 border-t border-gray-200 dark:border-gray-700 space-y-2"
+          class="md:hidden mt-4 pt-4 border-t border-gray-200 dark:border-gray-600 space-y-2"
           role="menu"
         >
           <NuxtLink
             to="/"
             @click="mobileMenuOpen = false"
-            class="block px-4 py-3 rounded-lg font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500"
-            active-class="bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400"
+            class="block px-4 py-3 rounded-lg font-medium text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-offset-gray-800"
+            active-class="bg-primary-100 dark:bg-gray-700 text-primary-600 dark:text-primary-400"
             role="menuitem"
           >
             <span aria-hidden="true">🗳️</span> Vote
@@ -85,8 +85,8 @@
           <NuxtLink
             to="/suggest"
             @click="mobileMenuOpen = false"
-            class="block px-4 py-3 rounded-lg font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500"
-            active-class="bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400"
+            class="block px-4 py-3 rounded-lg font-medium text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-offset-gray-800"
+            active-class="bg-primary-100 dark:bg-gray-700 text-primary-600 dark:text-primary-400"
             role="menuitem"
           >
             <span aria-hidden="true">💡</span> Suggest
@@ -94,8 +94,8 @@
           <NuxtLink
             to="/history"
             @click="mobileMenuOpen = false"
-            class="block px-4 py-3 rounded-lg font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500"
-            active-class="bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400"
+            class="block px-4 py-3 rounded-lg font-medium text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-offset-gray-800"
+            active-class="bg-primary-100 dark:bg-gray-700 text-primary-600 dark:text-primary-400"
             role="menuitem"
           >
             <span aria-hidden="true">🏆</span> History
