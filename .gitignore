@@ -8,10 +8,8 @@
 
 # Temporary documentation and notes
 CRITICAL-FINDINGS.md
-plan.md
 *.md.backup
 STATAMIC-FREE-EDITION-SETUP.md
-DEPLOY-FREE.md
 DEPLOYMENT-PLAN.md
 SWITCH-TO-REST-API.md
 DEPLOYMENT-STATUS.md
