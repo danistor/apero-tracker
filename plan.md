@@ -2225,18 +2225,9 @@ I built this as a showcase project for my application. After reading about their
 - Animation performance optimization
 - Swiss humor translation 😄
 
-## 💡 Technical Notes
-
-**Why REST API instead of GraphQL?**
-
-- Statamic free edition doesn't include GraphQL
-- REST API is sufficient for this project's needs
-- Custom Laravel endpoints handle mutations (voting)
-- Can upgrade to Pro + GraphQL anytime for $275
-
 ---
 
-Made with ❤️ (and too much coffee) by [Your Name]
+Made with ❤️ (and too much coffee)
 ```
 
 ---

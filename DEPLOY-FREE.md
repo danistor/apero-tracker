@@ -9,11 +9,13 @@ Complete guide for deploying Apéro Tracker **completely free** for showcase pur
 **Total Cost: $0/month** (100% free forever)
 
 ### Limitations:
+
 - Backend spins down after 15 min inactivity (wakes up in ~30 sec on first request)
 - 750 free hours/month (enough for showcase)
 - Shared resources (slower than paid tiers)
 
 ### Accounts Needed:
+
 1. **Render** (https://render.com) - FREE
 2. **Vercel** (https://vercel.com) - FREE
 3. **GitHub** (https://github.com) - FREE
@@ -175,7 +177,6 @@ Route::get('/health', function () {
 ### Step 2: Push to GitHub
 
 ```bash
-cd ~/lab/danistor/showcases/novu-hire
 
 # Initialize git if not already
 git init
@@ -192,11 +193,13 @@ git push -u origin main
 ### Step 3: Deploy Backend to Render
 
 **3.1 Create Render Account:**
+
 1. Go to https://render.com
 2. Sign up with GitHub
 3. Authorize Render to access your repositories
 
 **3.2 Create Web Service:**
+
 1. Click "New +" → "Web Service"
 2. Connect your GitHub repository
 3. Configure:
@@ -209,6 +212,7 @@ git push -u origin main
 4. Click "Create Web Service"
 
 **3.3 Add Environment Variables:**
+
 1. Go to "Environment" tab
 2. Add these manually:
 
@@ -219,6 +223,7 @@ FRONTEND_URL=https://YOUR-APP.vercel.app  # Update after Vercel deployment
 ```
 
 **3.4 Create Database:**
+
 1. In Render dashboard, click "New +" → "MySQL"
 2. Configure:
    - **Name:** apero-mysql
@@ -229,6 +234,7 @@ FRONTEND_URL=https://YOUR-APP.vercel.app  # Update after Vercel deployment
 4. Wait for database to provision (~2 minutes)
 
 **3.5 Connect Database to Web Service:**
+
 1. Go back to web service
 2. Click "Environment" tab
 3. Add database environment variables:
@@ -237,12 +243,14 @@ FRONTEND_URL=https://YOUR-APP.vercel.app  # Update after Vercel deployment
    - This auto-populates DB_HOST, DB_PORT, etc.
 
 **3.6 Deploy:**
+
 1. Render automatically starts building
 2. Wait 5-10 minutes for first build
 3. Watch logs for errors
 4. Once deployed, you'll get URL: `https://apero-tracker-backend.onrender.com`
 
 **3.7 Test Backend:**
+
 ```bash
 curl https://apero-tracker-backend.onrender.com/api/health
 # Should return: {"status":"ok","timestamp":"..."}
@@ -258,6 +266,7 @@ curl https://apero-tracker-backend.onrender.com/graphql \
 ## Step 4: Deploy Frontend to Vercel
 
 **4.1 Connect to Vercel:**
+
 1. Go to https://vercel.com
 2. Sign up / Log in with GitHub
 3. Click "Add New..." → "Project"
@@ -265,6 +274,7 @@ curl https://apero-tracker-backend.onrender.com/graphql \
 5. Vercel detects Nuxt automatically
 
 **4.2 Configure Build Settings:**
+
 ```
 Framework Preset: Nuxt.js
 Root Directory: apero-tracker-frontend
@@ -274,11 +284,13 @@ Install Command: npm install
 ```
 
 **4.3 Add Environment Variables:**
+
 ```
 NUXT_PUBLIC_GRAPHQL_ENDPOINT=https://apero-tracker-backend.onrender.com/graphql
 ```
 
 **4.4 Deploy:**
+
 1. Click "Deploy"
 2. Wait 2-3 minutes
 3. Vercel provides URL: `https://apero-tracker-XXXX.vercel.app`
@@ -286,6 +298,7 @@ NUXT_PUBLIC_GRAPHQL_ENDPOINT=https://apero-tracker-backend.onrender.com/graphql
 
 **4.5 Update Backend CORS:**
 Go back to Render → Environment → Update:
+
 ```
 FRONTEND_URL=https://apero-tracker-XXXX.vercel.app
 ```
@@ -297,17 +310,21 @@ Then redeploy backend (click "Manual Deploy" → "Deploy latest commit")
 ## Troubleshooting Free Tier Issues
 
 ### Issue 1: Render Backend Sleeps
+
 **Problem:** First request takes 30 seconds (cold start)
 
 **Solutions:**
+
 1. Accept it (it's free!)
 2. Use UptimeRobot to ping every 14 minutes (keeps it awake)
 3. Upgrade to paid plan ($7/month)
 
 ### Issue 2: Database Connection Issues
+
 **Problem:** Backend can't connect to database
 
 **Solution:**
+
 ```bash
 # Check Render logs
 # Ensure database is in same region as web service
@@ -315,17 +332,21 @@ Then redeploy backend (click "Manual Deploy" → "Deploy latest commit")
 ```
 
 ### Issue 3: Statamic License Required
+
 **Problem:** GraphQL doesn't work without license
 
 **Solutions:**
+
 1. Purchase license ($275) - required for production
 2. For testing: Set `STATAMIC_GRAPHQL_ENABLED=false` and use REST API (requires code changes)
 3. Show only frontend (hardcode data for demo purposes)
 
 ### Issue 4: Railway "Not Found" Error
+
 **Problem:** Railway returns 404 for all routes
 
 **Solution:**
+
 ```bash
 # Check Railway logs
 # Ensure PORT environment variable is used
@@ -337,20 +358,21 @@ CMD php artisan serve --host=0.0.0.0 --port=${PORT:-8080}
 
 ## Comparison: Render vs Railway (Both Free Tiers)
 
-| Feature | Render Free | Railway Free |
-|---------|-------------|--------------|
-| **Cost** | $0/month | $5 credit/month (~$0 if under credit) |
-| **Sleep Policy** | After 15 min inactivity | No sleep |
-| **Build Minutes** | 500 min/month | Unlimited |
-| **Free Database** | ✅ MySQL | ❌ ($5/month) |
-| **Bandwidth** | 100 GB/month | 100 GB/month |
-| **Cold Start** | ~30 seconds | N/A (no sleep) |
-| **SSL** | ✅ Automatic | ✅ Automatic |
-| **Custom Domain** | ✅ Free | ✅ Free |
-| **Docker Support** | ✅ Yes | ✅ Yes |
-| **Best For** | Showcase projects | Active testing |
+| Feature            | Render Free             | Railway Free                          |
+| ------------------ | ----------------------- | ------------------------------------- |
+| **Cost**           | $0/month                | $5 credit/month (~$0 if under credit) |
+| **Sleep Policy**   | After 15 min inactivity | No sleep                              |
+| **Build Minutes**  | 500 min/month           | Unlimited                             |
+| **Free Database**  | ✅ MySQL                | ❌ ($5/month)                         |
+| **Bandwidth**      | 100 GB/month            | 100 GB/month                          |
+| **Cold Start**     | ~30 seconds             | N/A (no sleep)                        |
+| **SSL**            | ✅ Automatic            | ✅ Automatic                          |
+| **Custom Domain**  | ✅ Free                 | ✅ Free                               |
+| **Docker Support** | ✅ Yes                  | ✅ Yes                                |
+| **Best For**       | Showcase projects       | Active testing                        |
 
 **Recommendation for Showcase:** Use **Render** because:
+
 - Truly free (no credit card required)
 - Includes free MySQL database
 - Sleep penalty is acceptable for showcase
@@ -361,22 +383,24 @@ CMD php artisan serve --host=0.0.0.0 --port=${PORT:-8080}
 ## Cost Summary (Free Options)
 
 ### Option 1: Render + Vercel (100% Free)
-| Service | Cost | Notes |
-|---------|------|-------|
-| Render (Backend) | $0 | Sleeps after 15 min |
-| Render MySQL | $0 | Free tier |
-| Vercel (Frontend) | $0 | 100 GB bandwidth |
-| Domain | $0 | Use .onrender.com / .vercel.app |
-| Statamic | $275 | One-time (required for GraphQL) |
-| **Total** | **$0/month** | + $275 one-time |
+
+| Service           | Cost         | Notes                           |
+| ----------------- | ------------ | ------------------------------- |
+| Render (Backend)  | $0           | Sleeps after 15 min             |
+| Render MySQL      | $0           | Free tier                       |
+| Vercel (Frontend) | $0           | 100 GB bandwidth                |
+| Domain            | $0           | Use .onrender.com / .vercel.app |
+| Statamic          | $275         | One-time (required for GraphQL) |
+| **Total**         | **$0/month** | + $275 one-time                 |
 
 ### Option 2: Railway + Vercel (Free with credit)
-| Service | Cost | Notes |
-|---------|------|-------|
-| Railway (Backend) | $0* | $5 credit/month (if under) |
-| Railway MySQL | $5 | Paid only |
-| Vercel (Frontend) | $0 | 100 GB bandwidth |
-| **Total** | **$5/month** | If database needed |
+
+| Service           | Cost         | Notes                      |
+| ----------------- | ------------ | -------------------------- |
+| Railway (Backend) | $0\*         | $5 credit/month (if under) |
+| Railway MySQL     | $5           | Paid only                  |
+| Vercel (Frontend) | $0           | 100 GB bandwidth           |
+| **Total**         | **$5/month** | If database needed         |
 
 ---
 
